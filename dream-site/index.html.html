@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DREAM — ألعاب تصنع أحلامك. ألعاب ملونة وآمنة تنمّي خيال الأطفال.">
+  <title>DREAM | ألعاب تصنع أحلامك</title>
+  <!-- Google Fonts المطلوبة في دليل الهوية. عند عدم توفر الإنترنت يستخدم المتصفح الخطوط البديلة. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Open+Sans:wght@800&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #0692E5;
+      --orange: #FF7123;
+      --teal: #00C5AB;
+      --pink: #FF85D7;
+      --yellow: #FFC751;
+      --ink: #2B2B3A;
+      --cream: #FFF8F0;
+      --muted: #6B6B85;
+      --white: #FFFFFF;
+      --line: rgba(43,43,58,.10);
+      --shadow: 0 14px 36px rgba(43,43,58,.08);
+      --shadow-hover: 0 20px 44px rgba(43,43,58,.14);
+      --radius-card: 24px;
+      --radius-button: 14px;
+      --content: 1200px;
+      --section-space: 96px;
+      --heading: 'Cairo', 'Noto Kufi Arabic', 'Arial', sans-serif;
+      --body: 'Tajawal', 'Noto Sans Arabic', 'Arial', sans-serif;
+      --latin: 'Open Sans', 'Arial', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(var(--content), calc(100% - 64px)); margin-inline: auto; }
+    .section { padding-block: var(--section-space); }
+    .section-head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+    .eyebrow::before { content: ''; width: 24px; height: 4px; border-radius: 8px; background: var(--orange); }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,h3 { font-family: var(--heading); line-height: 1.3; }
+    h1 { font-size: 56px; line-height: 64px; font-weight: 800; letter-spacing: -.7px; margin-bottom: 20px; }
+    h2 { font-size: 40px; line-height: 48px; font-weight: 800; margin-bottom: 14px; }
+    h3 { font-size: 24px; line-height: 32px; font-weight: 700; margin-bottom: 10px; }
+    p { margin-bottom: 0; }
+    .section-copy { color: var(--muted); font-size: 18px; line-height: 30px; }
+    .btn { min-height: 52px; padding: 0 25px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--radius-button); border: 2px solid transparent; font-weight: 700; font-size: 16px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+    .btn-primary { background: var(--orange); color: var(--ink); box-shadow: 0 8px 18px rgba(255,113,35,.18); }
+    .btn-primary:hover { background: #ff8542; transform: translateY(-2px); box-shadow: 0 12px 22px rgba(255,113,35,.25); }
+    .btn-primary:active { transform: translateY(1px) scale(.98); background: #ed5e12; }
+    .btn-secondary { background: transparent; color: var(--ink); border-color: rgba(43,43,58,.28); }
+    .btn-secondary:hover { background: rgba(43,43,58,.05); border-color: var(--ink); transform: translateY(-2px); }
+    .btn-secondary:active { transform: translateY(1px) scale(.98); }
+    .btn:focus-visible, a:focus-visible, input:focus-visible, .menu-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .icon-tile { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; flex: 0 0 auto; }
+    .icon-tile svg { width: 34px; height: 34px; color: #fff; }
+    .tile-blue { background: var(--blue); }
+    .tile-orange { background: var(--orange); }
+    .tile-teal { background: var(--teal); }
+    .tile-pink { background: var(--pink); }
+    .tile-yellow { background: var(--yellow); }
+    .icon-dark svg { color: var(--ink); }
+
+    /* الشعار مبني بمكعبات HTML/CSS وفق ترتيب ألوان دليل DREAM. */
+    .logo { display: inline-flex; align-items: center; gap: 4px; direction: ltr; white-space: nowrap; }
+    .logo span { width: 31px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: #fff; font: 800 22px/1 var(--latin); transform: rotate(var(--tilt,0deg)); box-shadow: 0 2px 0 rgba(43,43,58,.08); }
+    .logo span:nth-child(1) { background: var(--blue); --tilt: 4deg; }
+    .logo span:nth-child(2) { background: var(--orange); --tilt: -3deg; }
+    .logo span:nth-child(3) { background: var(--teal); --tilt: 2deg; }
+    .logo span:nth-child(4) { background: var(--pink); --tilt: -4deg; }
+    .logo span:nth-child(5) { background: var(--yellow); --tilt: 3deg; }
+    .logo-mono-white span { background: #fff !important; color: var(--ink) !important; box-shadow: none; }
+    .logo-mono-dark span { background: var(--ink) !important; color: #fff !important; box-shadow: none; }
+    .logo-small span { width: 25px; height: 29px; border-radius: 6px; font-size: 17px; }
+    .logo-large span { width: 102px; height: 118px; border-radius: 22px; font-size: 76px; }
+
+    /* Navbar */
+    .navbar { position: sticky; top: 0; z-index: 50; background: rgba(255,248,240,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--ink); font-size: 15px; font-weight: 700; }
+    .nav-links a { position: relative; padding-block: 10px; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 3px; right: 0; width: 0; height: 2px; background: var(--orange); transition: width .2s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { min-height: 46px; padding-inline: 20px; }
+    .cart-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: white; font-size: 12px; margin-right: 3px; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; color: var(--ink); width: 46px; height: 46px; border-radius: 13px; place-items: center; }
+    .menu-toggle svg { width: 23px; height: 23px; }
+
+    /* Hero */
+    .hero { padding-block: 76px 64px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: repeat(12,1fr); align-items: center; gap: 28px; min-height: 500px; }
+    .hero-copy { grid-column: span 6; position: relative; z-index: 2; }
+    .hero-visual { grid-column: span 6; min-height: 470px; position: relative; display: grid; place-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; background: var(--teal); color: var(--ink); font-weight: 700; font-size: 14px; margin-bottom: 22px; }
+    .hero-badge .spark { font-size: 18px; }
+    .hero h1 span { color: var(--blue); }
+    .hero-copy > p { max-width: 550px; color: var(--muted); font-size: 20px; line-height: 1.75; margin-bottom: 28px; }
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 26px; color: var(--muted); font-size: 14px; }
+    .hero-note strong { color: var(--ink); }
+    .hero-stage { width: min(100%,520px); height: 430px; border-radius: 36px; background: #fff; border: 1px solid rgba(43,43,58,.06); box-shadow: var(--shadow); position: relative; display: grid; place-items: center; overflow: hidden; }
+    .hero-stage::before { content:''; position:absolute; width:330px; height:330px; border-radius:50%; border: 1px solid rgba(6,146,229,.14); }
+    .hero-stage::after { content:''; position:absolute; width:240px; height:240px; border-radius:50%; border: 1px dashed rgba(255,113,35,.24); }
+    .hero-logo-stack { position: relative; z-index: 2; display: flex; direction: ltr; align-items: center; gap: 8px; transform: rotate(-4deg); }
+    .hero-logo-stack .logo span { width: 72px; height: 88px; border-radius: 17px; font-size: 58px; }
+    .hero-caption { position: absolute; z-index: 3; bottom: 28px; right: 30px; background: var(--yellow); color: var(--ink); border-radius: 14px; padding: 10px 16px; font-weight: 700; font-size: 15px; transform: rotate(-2deg); }
+    .float-tile { position: absolute; z-index: 4; box-shadow: 0 12px 24px rgba(43,43,58,.13); }
+    .float-tile svg { width: 34px; height: 34px; }
+    .float-one { top: 28px; right: 28px; transform: rotate(8deg); }
+    .float-two { bottom: 54px; left: 30px; transform: rotate(-8deg); }
+    .float-three { top: 74px; left: 46px; transform: rotate(5deg); }
+    .hero-dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; }
+    .hero-dot.dot-a { top: 35px; left: 160px; background: var(--pink); }
+    .hero-dot.dot-b { bottom: 60px; right: 110px; background: var(--blue); }
+
+    /* Trust strip */
+    .trust-wrap { padding-block: 26px; background: #fff; border-block: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .trust-item { display: flex; align-items: center; gap: 14px; justify-content: center; }
+    .trust-item .icon-tile { width: 48px; height: 48px; border-radius: 14px; }
+    .trust-item .icon-tile svg { width: 25px; height: 25px; }
+    .trust-item strong { display: block; font-family: var(--heading); font-size: 16px; line-height: 1.45; }
+    .trust-item small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+    /* Why */
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .feature-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 30px; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .feature-card .icon-tile { margin-bottom: 22px; width: 72px; height: 72px; border-radius: 20px; }
+    .feature-card .icon-tile svg { width: 38px; height: 38px; }
+    .feature-card p { color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .feature-number { display: inline-flex; margin-top: 20px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+    /* Products */
+    .products-section { background: #fff; }
+    .products-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 18px; }
+    .product-card { background: var(--cream); border: 1px solid rgba(43,43,58,.08); border-radius: var(--radius-card); padding: 18px; display: flex; flex-direction: column; min-height: 350px; transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .product-art { min-height: 150px; display: grid; place-items: center; position: relative; margin-bottom: 14px; }
+    .product-art::before { content:''; position:absolute; width:126px; height:126px; border-radius: 28px; background: rgba(255,255,255,.85); transform: rotate(-7deg); }
+    .product-art .icon-tile { position: relative; width: 92px; height: 92px; border-radius: 25px; box-shadow: 0 10px 20px rgba(43,43,58,.12); }
+    .product-art .icon-tile svg { width: 51px; height: 51px; }
+    .product-card h3 { font-size: 20px; line-height: 1.45; margin-bottom: 7px; }
+    .product-card p { color: var(--muted); font-size: 14px; line-height: 1.65; min-height: 47px; }
+    .product-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 18px; }
+    .price { font-family: var(--heading); font-size: 20px; font-weight: 800; white-space: nowrap; }
+    .price small { display: block; color: var(--muted); font: 400 11px var(--body); }
+    .add-btn { border: 0; border-radius: 12px; background: var(--orange); color: var(--ink); font-size: 13px; font-weight: 700; padding: 10px 12px; min-height: 42px; white-space: nowrap; transition: background .18s, transform .18s; }
+    .add-btn:hover { background: #ff8542; transform: translateY(-2px); }
+    .add-btn:active { transform: scale(.97); background: #ed5e12; }
+
+    /* Packaging */
+    .packaging { background: var(--ink); color: #fff; overflow: hidden; position: relative; }
+    .packaging::before { content:''; position:absolute; width:380px; height:380px; border:1px solid rgba(255,255,255,.08); border-radius:50%; top:-170px; left:-110px; }
+    .packaging::after { content:''; position:absolute; width:220px; height:220px; border:1px dashed rgba(255,255,255,.12); border-radius:50%; bottom:-130px; right:18%; }
+    .pack-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 56px; }
+    .pack-copy .eyebrow { color: var(--yellow); }
+    .pack-copy h2 { color: #fff; }
+    .pack-copy p { color: rgba(255,255,255,.78); font-size: 18px; line-height: 1.8; margin-bottom: 26px; }
+    .pack-points { display: grid; gap: 12px; margin: 0 0 28px; padding: 0; list-style: none; color: rgba(255,255,255,.9); font-size: 15px; }
+    .pack-points li { display: flex; gap: 10px; align-items: center; }
+    .pack-points li::before { content:'✓'; display:grid; place-items:center; width:22px; height:22px; flex:0 0 22px; background:var(--teal); color:var(--ink); border-radius:7px; font-size:13px; font-weight:800; }
+    .pack-art { min-height: 430px; display: flex; justify-content: center; align-items: center; gap: 26px; perspective: 1000px; }
+    .gift-box { width: 210px; height: 245px; position: relative; border-radius: 13px; background: var(--cream); box-shadow: 18px 24px 0 rgba(0,0,0,.18); transform: rotateY(-12deg) rotateZ(-3deg); color: var(--ink); display:flex; align-items:center; justify-content:center; }
+    .gift-box::before { content:''; position:absolute; height: 28px; top:-16px; right:-7px; left:-7px; border-radius:8px; background:#f1dfcb; border:1px solid rgba(43,43,58,.1); }
+    .gift-box::after { content:''; position:absolute; top:0; bottom:0; width:22px; right:34px; background:rgba(255,113,35,.88); }
+    .box-front { position: relative; z-index: 1; width: 100%; padding: 18px 14px; text-align: center; }
+    .box-front .logo { transform: scale(.82); transform-origin:center; }
+    .box-front p { color: var(--ink); font: 700 15px var(--heading); margin-top: 20px; }
+    .box-dots { display:flex; justify-content:center; gap:9px; margin-top:14px; }
+    .box-dots i { width:13px; height:13px; border-radius:50%; display:block; }
+    .box-dots i:nth-child(1){background:var(--blue)} .box-dots i:nth-child(2){background:var(--orange)} .box-dots i:nth-child(3){background:var(--teal)} .box-dots i:nth-child(4){background:var(--pink)} .box-dots i:nth-child(5){background:var(--yellow)}
+    .gift-bag { width: 180px; height: 230px; border-radius: 8px 8px 14px 14px; background: #fff; position:relative; transform: rotateZ(4deg); box-shadow: 14px 20px 0 rgba(0,0,0,.18); display:grid; place-items:center; color:var(--ink); }
+    .gift-bag::before { content:''; position:absolute; width:72px; height:58px; border:6px solid #e8d9c9; border-bottom:0; border-radius:50% 50% 0 0; top:-50px; }
+    .gift-bag .logo { transform: scale(.68); }
+    .gift-bag .bag-dot { position:absolute; width:18px; height:18px; border-radius:50%; }
+    .bag-dot.a{top:22px;right:20px;background:var(--pink)} .bag-dot.b{bottom:22px;left:18px;background:var(--teal)} .bag-dot.c{top:80px;left:20px;background:var(--yellow)}
+
+    /* Reviews */
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .review-card { background:#fff; border:1px solid var(--line); border-radius:var(--radius-card); padding:28px; box-shadow:var(--shadow); }
+    .stars { color:#E5A000; letter-spacing:3px; font-size:18px; margin-bottom:16px; }
+    .review-card blockquote { margin:0 0 24px; color:var(--ink); font-size:17px; line-height:1.8; }
+    .review-person { display:flex; align-items:center; gap:12px; }
+    .avatar { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:var(--ink); font-family:var(--heading); font-weight:800; }
+    .avatar.pink{background:var(--pink)} .avatar.yellow{background:var(--yellow)} .avatar.teal{background:var(--teal)}
+    .review-person strong { display:block; font:700 15px var(--heading); }
+    .review-person small { display:block; color:var(--muted); font-size:12px; }
+
+    /* Newsletter */
+    .newsletter { background:var(--blue); color:#fff; padding-block:74px; }
+    .newsletter-inner { display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center; }
+    .newsletter h2 { color:#fff; margin-bottom:10px; }
+    .newsletter p { color:var(--ink); font-size:20px; line-height:30px; font-weight:700; }
+    .newsletter-form { display:flex; gap:10px; background:#fff; border-radius:18px; padding:7px; }
+    .newsletter-form input { min-width:0; flex:1; border:0; outline:0; background:transparent; color:var(--ink); padding:0 16px; font-size:16px; }
+    .newsletter-form input::placeholder { color:#77778a; }
+    .newsletter-form .btn { flex:0 0 auto; }
+    .form-message:empty { display:none; }
+    .form-message { display:inline-block; min-height:22px; font-size:14px; line-height:22px; font-weight:700; color:var(--ink); background:var(--cream); border-radius:8px; padding:2px 9px; margin-top:10px; }
+
+    /* Footer */
+    .footer { background:var(--ink); color:#fff; padding-block:62px 24px; }
+    .footer-grid { display:grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap:40px; padding-bottom:44px; }
+    .footer-brand p { max-width:260px; color:rgba(255,255,255,.68); font-size:15px; line-height:1.8; margin-top:22px; }
+    .footer h3 { color:#fff; font-size:18px; margin-bottom:18px; }
+    .footer-links { display:grid; gap:10px; color:rgba(255,255,255,.72); font-size:15px; }
+    .footer-links a:hover { color:var(--yellow); }
+    .contact-row { display:flex; gap:10px; align-items:center; color:rgba(255,255,255,.78); font-size:14px; margin-bottom:12px; direction:ltr; justify-content:flex-end; }
+    .contact-row svg { width:18px; height:18px; color:var(--yellow); flex:0 0 auto; }
+    .socials { display:flex; gap:10px; margin-top:20px; }
+    .socials a { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:rgba(255,255,255,.1); transition:background .2s, transform .2s; }
+    .socials a:hover { background:var(--orange); color:var(--ink); transform:translateY(-2px); }
+    .socials svg { width:18px; height:18px; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.13); padding-top:20px; display:flex; justify-content:space-between; align-items:center; gap:16px; color:rgba(255,255,255,.56); font-size:12px; }
+    .footer-colors { display:flex; gap:6px; direction:ltr; }
+    .footer-colors i { display:block; width:9px; height:9px; border-radius:50%; }
+    .footer-colors i:nth-child(1){background:var(--blue)} .footer-colors i:nth-child(2){background:var(--orange)} .footer-colors i:nth-child(3){background:var(--teal)} .footer-colors i:nth-child(4){background:var(--pink)} .footer-colors i:nth-child(5){background:var(--yellow)}
+    .toast { position:fixed; z-index:100; bottom:24px; left:24px; background:var(--ink); color:#fff; border-radius:14px; padding:13px 18px; box-shadow:var(--shadow-hover); opacity:0; transform:translateY(14px); pointer-events:none; transition:all .25s; font-size:14px; }
+    .toast.show { opacity:1; transform:translateY(0); }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .nav-links { gap:16px; font-size:14px; }
+      .products-grid { grid-template-columns:repeat(3,1fr); }
+      .product-card { min-height:330px; }
+      .hero-stage { height:390px; }
+      .hero-logo-stack .logo span { width:58px; height:72px; font-size:46px; }
+    }
+    @media (max-width: 768px) {
+      :root { --section-space:56px; }
+      body { font-size:18px; line-height:30px; }
+      .container { width:calc(100% - 40px); }
+      h1 { font-size:36px; line-height:44px; letter-spacing:0; }
+      h2 { font-size:40px; line-height:48px; }
+      h3 { font-size:24px; line-height:32px; }
+      .section-head { margin-bottom:30px; text-align:right; }
+      .section-copy { font-size:18px; line-height:30px; }
+      .navbar { position:sticky; }
+      .nav-inner { min-height:72px; }
+      .logo-small span { width:22px; height:26px; font-size:15px; }
+      .nav-actions { gap:8px; }
+      .nav-cta { display:none; }
+      .menu-toggle { display:grid; }
+      .nav-links { display:none; position:absolute; top:72px; right:20px; left:20px; padding:16px; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-hover); flex-direction:column; align-items:stretch; gap:4px; }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:11px 12px; border-radius:10px; }
+      .nav-links a:hover { background:var(--cream); }
+      .nav-links a::after { display:none; }
+      .hero { padding-block:40px 42px; }
+      .hero-grid { display:flex; flex-direction:column; align-items:stretch; gap:28px; min-height:0; }
+      .hero-copy { order:1; }
+      .hero-visual { order:2; min-height:320px; }
+      .hero-badge { margin-bottom:15px; }
+      .hero-copy > p { font-size:17px; line-height:1.8; margin-bottom:22px; }
+      .hero-buttons { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+      .hero-buttons .btn { padding-inline:10px; font-size:14px; }
+      .hero-note { margin-top:18px; font-size:13px; }
+      .hero-stage { height:310px; border-radius:26px; }
+      .hero-stage::before { width:245px; height:245px; }
+      .hero-stage::after { width:185px; height:185px; }
+      .hero-logo-stack { gap:5px; }
+      .hero-logo-stack .logo span { width:48px; height:58px; border-radius:12px; font-size:38px; }
+      .hero-caption { bottom:17px; right:16px; font-size:13px; padding:8px 12px; }
+      .float-one { top:16px; right:14px; }
+      .float-two { bottom:46px; left:14px; }
+      .float-three { top:45px; left:20px; }
+      .float-tile { width:52px; height:52px; border-radius:15px; }
+      .float-tile svg { width:28px; height:28px; }
+      .hero-dot.dot-a { top:22px; left:110px; }
+      .trust-wrap { padding-block:18px; }
+      .trust-grid { grid-template-columns:repeat(2,1fr); gap:18px 12px; }
+      .trust-item { justify-content:flex-start; gap:9px; }
+      .trust-item .icon-tile { width:40px; height:40px; border-radius:12px; }
+      .trust-item .icon-tile svg { width:21px; height:21px; }
+      .trust-item strong { font-size:14px; }
+      .trust-item small { font-size:14px; line-height:22px; }
+      .feature-grid { grid-template-columns:1fr; gap:14px; }
+      .feature-card { padding:22px; }
+      .feature-card .icon-tile { width:60px; height:60px; margin-bottom:16px; }
+      .feature-card .icon-tile svg { width:32px; height:32px; }
+      .feature-card p { font-size:18px; line-height:30px; }
+      .products-grid { grid-template-columns:1fr; gap:12px; }
+      .product-card { min-height:158px; padding:14px; border-radius:19px; display:grid; grid-template-columns:104px minmax(0,1fr); grid-template-rows:auto auto 1fr; align-items:center; column-gap:14px; }
+      .product-art { grid-column:1; grid-row:1 / 4; min-height:112px; margin:0; }
+      .product-art::before { width:94px; height:94px; border-radius:22px; }
+      .product-art .icon-tile { width:70px; height:70px; border-radius:20px; }
+      .product-art .icon-tile svg { width:39px; height:39px; }
+      .product-card h3 { grid-column:2; font-size:24px; line-height:32px; margin:0 0 3px; }
+      .product-card p { grid-column:2; font-size:14px; line-height:22px; min-height:0; }
+      .product-bottom { grid-column:2; align-items:center; flex-direction:row; gap:8px; padding-top:8px; }
+      .price { font-size:18px; }
+      .add-btn { width:auto; font-size:13px; padding:8px 10px; }
+      .pack-grid { grid-template-columns:1fr; gap:28px; }
+      .pack-copy p { font-size:18px; line-height:30px; }
+      .pack-art { min-height:270px; gap:16px; }
+      .gift-box { width:150px; height:185px; }
+      .gift-box::after { width:16px; right:24px; }
+      .box-front .logo { transform:scale(.58); }
+      .box-front p { font-size:12px; margin-top:8px; }
+      .box-dots { gap:5px; margin-top:8px; }
+      .box-dots i { width:9px; height:9px; }
+      .gift-bag { width:130px; height:175px; }
+      .gift-bag .logo { transform:scale(.48); }
+      .gift-bag::before { width:56px; height:44px; top:-38px; }
+      .reviews-grid { grid-template-columns:1fr; gap:14px; }
+      .review-card { padding:22px; }
+      .review-card blockquote { font-size:18px; line-height:30px; }
+      .newsletter { padding-block:48px; }
+      .newsletter-inner { grid-template-columns:minmax(0,1fr); gap:22px; }
+      .newsletter-inner > div, .newsletter-form { min-width:0; width:100%; }
+      .newsletter-form input { width:0; min-width:0; }
+      .newsletter h2 { font-size:40px; line-height:48px; }
+      .newsletter p { font-size:20px; line-height:30px; font-weight:700; }
+      .newsletter-form { padding:6px; border-radius:14px; gap:4px; }
+      .newsletter-form input { padding-inline:9px; font-size:13px; }
+      .newsletter-form .btn { padding-inline:13px; min-height:46px; font-size:13px; }
+      .footer { padding-block:44px 20px; }
+      .footer-grid { grid-template-columns:repeat(2,1fr); gap:30px 18px; padding-bottom:30px; }
+      .footer-brand { grid-column:1/-1; }
+      .footer-brand p { margin-top:16px; font-size:14px; }
+      .footer h3 { font-size:16px; margin-bottom:12px; }
+      .footer-links { font-size:14px; gap:8px; }
+      .contact-row { font-size:13px; gap:7px; }
+      .footer-bottom { align-items:flex-start; flex-direction:column; font-size:11px; }
+      .toast { left:12px; right:12px; bottom:12px; text-align:center; }
+    }
+    @media (max-width: 360px) {
+      .container { width:calc(100% - 28px); }
+      .hero-logo-stack .logo span { width:42px; height:52px; font-size:33px; }
+      .products-grid { gap:9px; }
+      .product-card { padding:10px; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-cubes" viewBox="0 0 48 48"><rect x="5" y="25" width="16" height="16" rx="4" fill="currentColor"/><rect x="27" y="25" width="16" height="16" rx="4" fill="currentColor"/><rect x="16" y="5" width="16" height="16" rx="4" fill="currentColor"/><path d="M10 30h6M13 27v6M32 30h6M35 27v6M21 10h6M24 7v6" stroke="#2B2B3A" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-teddy" viewBox="0 0 48 48"><circle cx="13" cy="12" r="7" fill="currentColor"/><circle cx="35" cy="12" r="7" fill="currentColor"/><circle cx="24" cy="25" r="16" fill="currentColor"/><ellipse cx="24" cy="31" rx="8" ry="6" fill="#2B2B3A"/><circle cx="18" cy="23" r="2" fill="#2B2B3A"/><circle cx="30" cy="23" r="2" fill="#2B2B3A"/><circle cx="24" cy="28" r="2.5" fill="#2B2B3A"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 48 48"><path d="M25 4c8 5 12 15 10 25L24 39 13 29C11 19 17 9 25 4Z" fill="currentColor"/><circle cx="24" cy="20" r="5" fill="#2B2B3A"/><path d="m13 27-7 9 11-2M34 27l7 9-11-2M21 39l3 6 3-6" fill="currentColor"/></symbol>
+    <symbol id="i-car" viewBox="0 0 48 48"><path d="M8 20h32l-4-10H15l-7 10Z" fill="currentColor"/><rect x="4" y="20" width="40" height="17" rx="5" fill="currentColor"/><circle cx="14" cy="37" r="5" fill="#2B2B3A"/><circle cx="35" cy="37" r="5" fill="#2B2B3A"/><circle cx="14" cy="37" r="2" fill="#fff"/><circle cx="35" cy="37" r="2" fill="#fff"/><path d="M18 13h10" stroke="#2B2B3A" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 48 48"><path d="M8 8h10a6 6 0 1 1 12 0h10v10a6 6 0 1 0 0 12v10H29a6 6 0 1 0-12 0H8V29a6 6 0 1 0 0-12V8Z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10-7 17-16 22C15 39 8 32 8 22V10L24 4Z" fill="currentColor"/><path d="m16 24 5 5 11-12" fill="none" stroke="#2B2B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 48 48"><path d="M4 10h25v23H4zM29 18h9l7 8v7H29z" fill="currentColor"/><circle cx="14" cy="36" r="5" fill="#2B2B3A"/><circle cx="37" cy="36" r="5" fill="#2B2B3A"/><circle cx="14" cy="36" r="2" fill="#fff"/><circle cx="37" cy="36" r="2" fill="#fff"/></symbol>
+    <symbol id="i-return" viewBox="0 0 48 48"><path d="M15 13H7l9-9M7 13h22a12 12 0 0 1 0 24H17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m17 29-9 8 9 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 48 48"><rect x="5" y="19" width="38" height="25" rx="4" fill="currentColor"/><rect x="3" y="13" width="42" height="9" rx="3" fill="currentColor"/><path d="M24 13c-12 0-14-9-7-9 5 0 7 9 7 9Zm0 0c12 0 14-9 7-9-5 0-7 9-7 9Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 15v28" stroke="#2B2B3A" stroke-width="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 6 8 7 8-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3h3l2 5-2 2c1 2 2 3 4 4l2-2 5 2v3c0 2-2 4-4 4C9 20 4 15 3 7c0-2 2-4 4-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-1.5 1.7-1.5H18V4h-3c-3 0-4 1.7-4 4v2H8v3h3v8h3Z" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-3-3.9M14 3c.6 3 2.3 4.7 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo logo-small" href="#home" aria-label="DREAM الصفحة الرئيسية"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span></a>
+      <nav class="nav-links" id="mainNav" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#why">ليه DREAM</a><a href="#packaging">التغليف</a><a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary nav-cta" href="#products">تسوّق الآن <span class="cart-count" id="cartCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><svg><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge"><span class="spark">✦</span> وقت اللعب… وقت الأحلام</div>
+          <h1>ألعاب تصنع <span>أحلامك</span><br>وتفتح أبواب الخيال</h1>
+          <p>ألوان مبهجة، وأفكار تشجّع الصغار على التجربة والاكتشاف. اختاروا لعبة تفرّحهم وتخلّي كل يوم مليان حكايات جديدة.</p>
+          <div class="hero-buttons"><a class="btn btn-primary" href="#products">اكتشفوا الألعاب <span aria-hidden="true">←</span></a><a class="btn btn-secondary" href="#why">اكتشفوا DREAM</a></div>
+          <div class="hero-note"><span class="icon-tile tile-teal" style="width:30px;height:30px;border-radius:9px"><svg style="width:18px;height:18px"><use href="#i-shield"/></svg></span><span><strong>لعب آمن وممتع</strong> — مساحة أكبر لخيالهم</span></div>
+        </div>
+        <div class="hero-visual" aria-label="مكعبات شعار DREAM وأيقونات الألعاب">
+          <div class="hero-stage">
+            <span class="hero-dot dot-a"></span><span class="hero-dot dot-b"></span>
+            <div class="hero-logo-stack"><div class="logo logo-large"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span></div></div>
+            <div class="hero-caption">كل مكعب… بداية حكاية!</div>
+            <div class="icon-tile tile-orange float-tile float-one"><svg><use href="#i-teddy"/></svg></div>
+            <div class="icon-tile tile-blue float-tile float-two"><svg><use href="#i-cubes"/></svg></div>
+            <div class="icon-tile tile-teal float-tile float-three"><svg><use href="#i-rocket"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-wrap" aria-label="مميزات التسوق">
+      <div class="container trust-grid">
+        <div class="trust-item"><div class="icon-tile tile-teal"><svg><use href="#i-shield"/></svg></div><div><strong>خامات آمنة</strong><small>اختيارات نهتم بتفاصيلها</small></div></div>
+        <div class="trust-item"><div class="icon-tile tile-blue"><svg><use href="#i-truck"/></svg></div><div><strong>شحن لكل السعودية</strong><small>لحد باب البيت</small></div></div>
+        <div class="trust-item"><div class="icon-tile tile-orange"><svg><use href="#i-return"/></svg></div><div><strong>ضمان استرجاع</strong><small>تسوّقوا براحة بال</small></div></div>
+        <div class="trust-item"><div class="icon-tile tile-pink"><svg><use href="#i-gift"/></svg></div><div><strong>تغليف هدية</strong><small>جاهزة لفرحة حلوة</small></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">ليه تختاروا DREAM؟</span><h2>اللعب الحلو وراه فكرة</h2><p class="section-copy">كل لعبة فرصة صغيرة للتعلّم، والتخيّل، وقضاء وقت لطيف مع العيلة.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="icon-tile tile-blue"><svg><use href="#i-cubes"/></svg></div><h3>يتعلّموا وهم بيلعبوا</h3><p>ألعاب تشجّع الطفل يركّب ويجرّب ويفكّر، خطوة ورا خطوة.</p><span class="feature-number">01 — تعلّم ممتع</span></article>
+          <article class="feature-card"><div class="icon-tile tile-orange"><svg><use href="#i-teddy"/></svg></div><h3>وقت مليان خيال</h3><p>شخصيات وألوان تفتح مجال لحكايات جديدة ولعب من ابتكارهم.</p><span class="feature-number">02 — خيال واسع</span></article>
+          <article class="feature-card"><div class="icon-tile tile-teal"><svg><use href="#i-puzzle"/></svg></div><h3>تفاصيل تفرق</h3><p>نهتم بالخامات والتصميم عشان تكون تجربة اللعب مريحة وممتعة.</p><span class="feature-number">03 — اختيار بعناية</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">اختاروا لعبتهم المفضّلة</span><h2>عالم DREAM بين إيديكم</h2><p class="section-copy">من المكعبات للألغاز والمغامرات… اختاروا بداية الحكاية.</p></div>
+        <!-- ملاحظة للمطوّر: جميع أسعار المنتجات والأرقام السعرية التالية مؤقتة وتُراجع قبل النشر. -->
+        <div class="products-grid">
+          <article class="product-card"><div class="product-art"><div class="icon-tile tile-blue"><svg><use href="#i-cubes"/></svg></div></div><h3>مكعبات الأحلام</h3><p>50 قطعة ملوّنة لبناء أفكار كبيرة.</p><div class="product-bottom"><div class="price">350 ر.س<small>سعر مؤقت</small></div><button class="add-btn" data-product="مكعبات الأحلام">أضف للسلة +</button></div></article>
+          <article class="product-card"><div class="product-art"><div class="icon-tile tile-orange"><svg><use href="#i-teddy"/></svg></div></div><h3>دبدوب الحكايات</h3><p>رفيق لطيف لوقت اللعب والحكايات.</p><div class="product-bottom"><div class="price">280 ر.س<small>سعر مؤقت</small></div><button class="add-btn" data-product="دبدوب الحكايات">أضف للسلة +</button></div></article>
+          <article class="product-card"><div class="product-art"><div class="icon-tile tile-teal"><svg><use href="#i-rocket"/></svg></div></div><h3>صاروخ الفضاء</h3><p>مغامرة صغيرة بخيال يوصل للسما.</p><div class="product-bottom"><div class="price">320 ر.س<small>سعر مؤقت</small></div><button class="add-btn" data-product="صاروخ الفضاء">أضف للسلة +</button></div></article>
+          <article class="product-card"><div class="product-art"><div class="icon-tile tile-pink"><svg><use href="#i-car"/></svg></div></div><h3>سيارة المغامرة</h3><p>انطلقوا في سباق مليان حركة ومرح.</p><div class="product-bottom"><div class="price">250 ر.س<small>سعر مؤقت</small></div><button class="add-btn" data-product="سيارة المغامرة">أضف للسلة +</button></div></article>
+          <article class="product-card"><div class="product-art"><div class="icon-tile tile-yellow icon-dark"><svg><use href="#i-puzzle"/></svg></div></div><h3>بازل الألوان</h3><p>قطع بسيطة وتحدّي ممتع للتفكير.</p><div class="product-bottom"><div class="price">220 ر.س<small>سعر مؤقت</small></div><button class="add-btn" data-product="بازل الألوان">أضف للسلة +</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section packaging" id="packaging">
+      <div class="container pack-grid">
+        <div class="pack-copy"><span class="eyebrow">الهدية تبدأ من شكلها</span><h2>تغليف يخلّي الفرحة تكمل</h2><p>علب وشنط بألوان DREAM المبهجة، بتفاصيل بسيطة تخلي فتح الهدية لحظة تستاهل تتصوّر.</p><ul class="pack-points"><li>علبة كرتون قوية بتصميم واضح</li><li>شعار DREAM وألوان الهوية الأصلية</li><li>اختيار لطيف للهدايا والمناسبات</li></ul><a class="btn btn-primary" href="#products">اختاروا هديتكم</a></div>
+        <div class="pack-art" aria-label="تصور لتغليف علبة وشنطة DREAM"><div class="gift-box"><div class="box-front"><div class="logo"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span></div><p>ألعاب تصنع أحلامك</p><div class="box-dots"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="gift-bag"><span class="bag-dot a"></span><span class="bag-dot b"></span><span class="bag-dot c"></span><div class="logo"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">كلام يفرّحنا</span><h2>فرحة اللعب أحلى لما تتشارك</h2><p class="section-copy">نماذج لآراء العملاء تظهر شكل قسم التقييمات في الموقع.</p></div>
+        <!-- ملاحظة للمطوّر: بطاقات وآراء العملاء أدناه نصوص تجريبية لتوضيح الواجهة وليست تقييمات موثقة. -->
+        <div class="reviews-grid">
+          <article class="review-card"><div class="stars" aria-label="5 من 5">★★★★★</div><blockquote>“المكعبات ألوانها جميلة، وابني قعد يركّب أشكال مختلفة طول الوقت. لعبة بسيطة وفتحت له أفكار كتير.”</blockquote><div class="review-person"><div class="avatar pink">م</div><div><strong>مريم</strong><small>أم لطفل محب للمكعبات</small></div></div></article>
+          <article class="review-card"><div class="stars" aria-label="5 من 5">★★★★★</div><blockquote>“التغليف كان مبهج جدًا، والهدية وصلت بشكل مرتب. حبيت إن شكل العلبة مكمل ألوان البراند.”</blockquote><div class="review-person"><div class="avatar yellow">س</div><div><strong>سارة</strong><small>اشترت هدية</small></div></div></article>
+          <article class="review-card"><div class="stars" aria-label="5 من 5">★★★★★</div><blockquote>“اختيار لطيف للأطفال، والأفكار مختلفة عن الألعاب المعتادة. أكيد هنجرّب منتجات تانية.”</blockquote><div class="review-person"><div class="avatar teal">أ</div><div><strong>أحمد</strong><small>عميل DREAM</small></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="container newsletter-inner">
+        <div><span class="eyebrow" style="color:var(--ink);font-size:20px;font-weight:700">خليكم قريبين من عالمنا</span><h2>أفكار جديدة وفرحة على طول</h2><p>سجّلوا بريدكم عشان توصلكم أحدث الألعاب والعروض أول بأول.</p></div>
+        <div><form class="newsletter-form" id="newsletterForm"><input id="emailInput" type="email" placeholder="بريدكم الإلكتروني" aria-label="البريد الإلكتروني" required><button class="btn btn-primary" type="submit">اشتركوا الآن</button></form><div class="form-message" id="formMessage" aria-live="polite"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="logo logo-small logo-mono-white" href="#home" aria-label="DREAM"><span>D</span><span>R</span><span>E</span><span>A</span><span>M</span></a><p>ألعاب تصنع أحلامك. نؤمن إن كل وقت لعب ممكن يبدأ منه خيال جديد.</p><div class="socials"><a href="#contact" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a><a href="#contact" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a><a href="#contact" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a></div></div>
+        <div><h3>روابط سريعة</h3><div class="footer-links"><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#why">ليه DREAM</a><a href="#packaging">التغليف</a></div></div>
+        <div><h3>مساعدة</h3><div class="footer-links"><a href="#contact">سياسة الاسترجاع</a><a href="#contact">الشحن والتوصيل</a><a href="#contact">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a></div></div>
+        <!-- بيانات الهاتف والبريد ووسائل التواصل بيانات تجريبية قابلة للاستبدال قبل الإطلاق. -->
+        <div><h3>يسعدنا تواصلكم</h3><div class="contact-row"><span>hello@dream-toys.com</span><svg><use href="#i-mail"/></svg></div><div class="contact-row"><span>+966 5X XXX XXXX</span><svg><use href="#i-phone"/></svg></div><div class="contact-row"><span>الشحن لجميع مناطق السعودية</span><svg><use href="#i-truck"/></svg></div></div>
+      </div>
+      <div class="footer-bottom"><span>© DREAM 2026 — جميع الحقوق محفوظة</span><span class="footer-colors" aria-label="ألوان الهوية"><i></i><i></i><i></i><i></i><i></i></span><span>ألعاب تصنع أحلامك</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false');
+    }));
+    let cart = 0;
+    const cartCount = document.getElementById('cartCount');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('.add-btn').forEach(button => button.addEventListener('click', () => {
+      cart += 1; cartCount.textContent = cart;
+      toast.textContent = `اتضاف ${button.dataset.product} للسلة`; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }));
+    document.getElementById('newsletterForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = document.getElementById('emailInput');
+      document.getElementById('formMessage').textContent = `شكرًا لاشتراككم! هنرسل جديد DREAM إلى ${email.value}`;
+      email.value = '';
+    });
+  </script>
+</body>
+</html>
